@@ -27,6 +27,9 @@ def main() -> int:
     with open(path, "r", encoding="utf-8") as written:
         checked = written.read().rstrip()
     assert 1 <= len(checked) <= 199
+    # The pitch is one line: reject any embedded line break.
+    line_breaks = checked.count("\n")
+    assert line_breaks == 0, "entry text must be a single line"
     return 0
 
 
